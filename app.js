@@ -11,10 +11,24 @@ document.getElementById('enlistForm').addEventListener('submit', async function 
   const submitBtn = document.getElementById('submitBtn');
   const statusMsg = document.getElementById('statusMessage');
 
-  const callsign = document.getElementById('callsign').value;
-  const discord = document.getElementById('discord').value;
+  const callsign = document.getElementById('callsign').value.trim();
+  const discord = document.getElementById('discord').value.trim();
   const division = document.getElementById('division').value;
-  const motivation = document.getElementById('motivation').value;
+  const availability = document.getElementById('availability').value.trim();
+  const sanctions = document.getElementById('sanctions').value;
+  const academy = document.getElementById('academy').value;
+  const procStop = document.getElementById('procStop').value.trim();
+  const procCustody = document.getElementById('procCustody').value.trim();
+  const attProvocation = document.getElementById('attProvocation').value.trim();
+  const attCommand = document.getElementById('attCommand').value.trim();
+  const motivation = document.getElementById('motivation').value.trim();
+
+  // Filtro descartante inmediato en frontend si rechaza normativa/academia
+  if (academy === "No") {
+    statusMsg.style.color = "#ff5555";
+    statusMsg.innerText = "SOLICITUD RECHAZADA: Es obligatorio aceptar el período de instrucción (TB), la cadena de mando y la normativa de Mysticos RP.";
+    return;
+  }
 
   submitBtn.disabled = true;
   submitBtn.innerText = "TRANSMITIENDO EXPEDIENTE AL CONDADO...";
@@ -35,8 +49,15 @@ document.getElementById('enlistForm').addEventListener('submit', async function 
         fields: [
           { name: "👤 Identificador / Nombre IC", value: `\`${callsign}\``, inline: true },
           { name: "📋 Contacto de Discord", value: `\`${discord}\``, inline: true },
-          { name: "🛡️ División Solicitada", value: `\`${division}\``, inline: false },
-          { name: "📜 Declaración de Intenciones / Antecedentes", value: motivation, inline: false }
+          { name: "🛡️ División de Interés", value: `\`${division}\``, inline: true },
+          { name: "🕒 Disponibilidad Semanal", value: `\`${availability}\``, inline: true },
+          { name: "⚖️ Historial / Sanciones", value: `\`${sanctions}\``, inline: true },
+          { name: "🎓 Período de Prueba & Mando", value: `\`${academy}\``, inline: true },
+          { name: "🚓 Proc. 1 — 10-55 Nocturno / Riesgo", value: procStop.slice(0, 1024), inline: false },
+          { name: "📋 Proc. 2 — Custodia, Miranda y PDA", value: procCustody.slice(0, 1024), inline: false },
+          { name: "🧠 Actitud 1 — Provocaciones / Bajo Presión", value: attProvocation.slice(0, 1024), inline: false },
+          { name: "🎖️ Actitud 2 — Desacuerdo con Orden Superior", value: attCommand.slice(0, 1024), inline: false },
+          { name: "📜 Misión del BCSO / Experiencia Previa", value: motivation.slice(0, 1024), inline: false }
         ],
         footer: {
           text: "Blaine County Sheriff's Office • Registro Departamental Automático | Mysticos RP"

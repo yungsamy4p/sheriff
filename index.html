@@ -49,6 +49,12 @@
         <h3>ESTRUCTURA DE DIVISIONES OPERATIVAS ACTIVAS</h3>
         <p>Las divisiones PSD (Professional Standards Division), TB (Training Bureau), SERT (Sheriff Emergency Response Team) y SOD (Aero Bureau) operan bajo el sistema central de despacho y coordinación del condado en Mysticos RP.</p>
       </article>
+
+      <article class="news-item">
+        <span class="news-date">CRITERIOS DE SELECCIÓN // JEFATURA</span>
+        <h3>EVALUACIÓN DE CRITERIO Y DISCIPLINA</h3>
+        <p>Toda solicitud es auditada por la Jefatura del Sheriff. Respuestas genéricas, falta de criterio operativo, desconocimiento de la normativa básica de Mysticos RP o rechazo al período de instrucción implicarán el descarte automático del expediente.</p>
+      </article>
     </section>
 
     <!-- FORMULARIO DE ACCESO Y LEGAJO -->
@@ -67,7 +73,7 @@
         </div>
 
         <div class="input-group">
-          <label for="division">DIVISIÓN / ASIGNACIÓN SOLICITADA</label>
+          <label for="division">DIVISIÓN / ASIGNACIÓN DE INTERÉS</label>
           <select id="division" required>
             <option value="PSD">PSD — PROFESSIONAL STANDARDS DIVISION</option>
             <option value="TB">TB — TRAINING BUREAU</option>
@@ -77,8 +83,49 @@
         </div>
 
         <div class="input-group">
-          <label for="motivation">DECLARACIÓN DE INTENCIONES / EXPERIENCIA PREVIA</label>
-          <textarea id="motivation" rows="4" placeholder="Indique sus capacidades operativas, antecedentes de servicio y motivos para incorporarse al Blaine County Sheriff's Office..." required></textarea>
+          <label for="availability">DISPONIBILIDAD HORARIA Y DÍAS A LA SEMANA</label>
+          <input type="text" id="availability" placeholder="Ej: Lunes a Viernes de 19:00 a 23:00 hrs" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label for="sanctions">¿POSEE SANCIONES O HISTORIAL CONFLICTIVO EN MYSTICOS RP?</label>
+          <select id="sanctions" required>
+            <option value="No, historial limpio">NO — HISTORIAL DISCIPLINARIO LIMPIO</option>
+            <option value="Sí (detallado en motivación)">SÍ — LO DETALLO EN MI DECLARACIÓN</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="academy">¿ACEPTA INICIAR EN PERÍODO DE PRUEBA (TB) Y ACATAR LA CADENA DE MANDO?</label>
+          <select id="academy" required>
+            <option value="Sí, acepto instrucción y normativa">SÍ — ACEPTO LA INSTRUCCIÓN, CADENA DE MANDO Y NORMATIVA</option>
+            <option value="No">NO</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="procStop">PROCEDIMIENTO 1 (10-55 NOCTURNO): DETIENES UN AUTO DE NOCHE Y EL CONDUCTOR SE AGACHA HACIA EL PISO DEL ASIENTO. ¿QUÉ HACES PASO A PASO?</label>
+          <textarea id="procStop" rows="3" placeholder="Indique qué informa por radio, medidas de seguridad, comandos verbales y cuándo se aproxima..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="procCustody">PROCEDIMIENTO 2 (CUSTODIA Y REGISTRO): TRAS DETENER A UN SOSPECHOSO E INCAUTAR SU VEHÍCULO, ¿QUÉ PASOS FORMALES DEBES CUMPLIR ANTES DE CERRAR?</label>
+          <textarea id="procCustody" rows="3" placeholder="Indique cacheo, Derechos Miranda, traslado, bitácoras y registro PDA..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="attProvocation">ACTITUD 1 (BAJO PRESIÓN): UN CIVIL TE INSULTA, TE GRABA Y PROVOCA SIN ARMA VISIBLE PARA QUE REACCIONES MAL. ¿CÓMO ACTÚAS?</label>
+          <textarea id="attProvocation" rows="3" placeholder="Explique cómo mantiene el control emocional y qué nivel de fuerza corresponde..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="attCommand">ACTITUD 2 (CADENA DE MANDO): UN SUPERIOR TE DA UNA ORDEN EN OPERATIVO CON LA QUE NO ESTÁS DE ACUERDO. ¿CÓMO REACCIONAS EN EL MOMENTO Y DESPUÉS?</label>
+          <textarea id="attCommand" rows="3" placeholder="Explique su postura frente a la disciplina operativa y el conducto regular..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="motivation">DECLARACIÓN DE INTENCIONES / EXPERIENCIA PREVIA Y MISIÓN DEL BCSO</label>
+          <textarea id="motivation" rows="3" placeholder="Explique cuál es la función del Sheriff en el condado, su experiencia previa y (si aplica) detalle sanciones..." required></textarea>
         </div>
 
         <button type="submit" id="submitBtn">TRANSMITIR SOLICITUD AL DESPACHO</button>
